@@ -1,0 +1,61 @@
+e-SPRINT v2.1.0 — FULL APPLICATION PACKAGE
+===========================================
+
+This is the full e-SPRINT PHP/MySQL application. It retains the profile-picture
+feature for HOD, Project Manager and Project Executive accounts and adds the
+phase / scope / task progress model with generated Gantt timelines.
+
+FRESH INSTALLATION
+1. Extract esprint-php-app into C:\xampp\htdocs\.
+2. Start Apache and MySQL in XAMPP.
+3. Create/select the e-SPRINT database and import database/esprint.sql.
+4. Check database credentials in config/config.php.
+5. Ensure storage/uploads and storage/profile_photos are writable by Apache/PHP.
+6. Open http://localhost/esprint-php-app/.
+
+EXISTING v2.0.2 INSTALLATION
+1. Back up your application folder and database first.
+2. Merge the files in this package into your existing project folder, preserving
+   the folder structure. Do not delete the existing folder first.
+3. Preserve your existing config/config.php and storage/uploads contents.
+   Preserve storage/profile_photos and all uploaded user profile images.
+4. In phpMyAdmin, select the existing e-SPRINT database and run
+   database/project_lifecycle_migration.sql once.
+5. If profile pictures were not previously enabled, also run
+   database/profile_photo_migration.sql once. Do not run that migration again
+   if users.profile_photo_path already exists.
+6. Do NOT re-import database/esprint.sql into an existing database; it is the
+   fresh-install schema and may drop/recreate existing application tables.
+7. Ensure storage/profile_photos is writable by Apache/PHP. In php.ini, set
+   upload_max_filesize to at least 2M and post_max_size to at least 4M; restart
+   Apache after changing php.ini.
+
+PROFILE PICTURES
+- Upload and replacement are handled by actions.php.
+- The users.profile_photo_path column stores the generated image filename.
+- Images are validated by actual image content and MIME type.
+- profile_photo.php streams authenticated profile images.
+- Direct access to storage/profile_photos is denied by its .htaccess file.
+
+PROJECT LIFECYCLE AND GANTT
+- A kick-off milestone approval can trigger timeline generation automatically.
+  Alternatively, the assigned PM or HOD can record the actual kick-off date in
+  Progress Tracking and generate the schedule manually.
+- The standard template contains seven phases, main scopes and task-level
+  deliverables. PM/HOD can customise main scopes and tasks after generation.
+- Task durations use Monday-Friday working days. Public holidays are not
+  excluded automatically in this release.
+- Generated tasks use finish-to-start dependencies. The current editor allows
+  one predecessor per task and prevents circular dependencies by restricting
+  predecessor selection to an earlier-created task.
+- PE submits task completion and evidence references. PM reviews PE submissions;
+  HOD reviews PM submissions and can review all. Only approved task completion
+  updates weighted phase and project progress.
+- HOD approves a versioned schedule baseline. Later schedule edits are marked
+  as revisions; the previous approved baseline is retained for comparison.
+- This release fixes the seven standard phase names and project-level phase
+  weights. Scope and task names, weights, owners, durations and dates can be
+  customised. Phase/template administration and holiday calendars are not yet
+  included.
+
+The demo accounts and initial password are documented in README.md.

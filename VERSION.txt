@@ -1,0 +1,2 @@
+e-SPRINT PHP/MySQL v2.5.0
+Replaced Project Control Centre landing experience with Project Health & Intervention. Adds automated project exception detection, PM/HOD review, corrective recovery action assignment and verified intervention closure.
